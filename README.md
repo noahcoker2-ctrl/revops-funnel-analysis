@@ -49,6 +49,12 @@ A CRO walking into a quarterly business review wants answers to five questions. 
 | ![Win rate by source](charts/win_rate_by_source.png) | ![Days in stage](charts/days_in_stage.png) |
 | ![Stage probabilities](charts/stage_win_probability.png) | ![Attainment](charts/rep_attainment.png) |
 
+## Power BI dashboard
+
+The same analysis as an interactive four-page Power BI report: a star-schema data model, 33 DAX measures and slicers for region, segment and source. The model reproduces the SQL numbers (EMEA Q4 coverage 1.85x reported, 1.04x clean). Model, measures and build notes are in [`powerbi/`](powerbi/).
+
+![Pipeline coverage page](powerbi/screenshots/02_pipeline_coverage.png)
+
 ## How the metrics are defined
 
 | Metric | Definition |
@@ -105,4 +111,5 @@ data/                      generated CSVs
 results/                   query outputs
 charts/                    PNG charts
 docs/                      Looker Studio build guide
+powerbi/                   Power BI data model, DAX measures and screenshots
 ```

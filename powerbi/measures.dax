@@ -1,0 +1,60 @@
+// RevOps Funnel dashboard: DAX measures
+// Applied with a TMDL script in the Power BI service. Measures sit on the table they describe:
+// Opportunities, Quotas, Leads and StageHistory.
+// "Today" in this dataset is 2026-10-27, the same snapshot date the SQL uses.
+
+// ---------- Pipeline and bookings ----------
+Open Pipeline = CALCULATE ( SUM ( Opportunities[amount] ), Opportunities[is_open] = TRUE () )
+Open Deals = CALCULATE ( COUNTROWS ( Opportunities ), Opportunities[is_open] = TRUE () )
+Won ACV = CALCULATE ( SUM ( Opportunities[amount] ), Opportunities[is_won] = TRUE () )
+Clean Pipeline = CALCULATE ( [Open Pipeline], Opportunities[at_risk] = FALSE () )
+At-Risk Pipeline = CALCULATE ( [Open Pipeline], Opportunities[at_risk] = TRUE () )
+At-Risk Share = DIVIDE ( [At-Risk Pipeline], [Open Pipeline] )
+
+// ---------- Coverage (current quarter, 2026-Q4) ----------
+Total Quota = SUM ( Quotas[quota] )
+Quota Q4 = CALCULATE ( [Total Quota], Quotas[quarter] = "2026-Q4" )
+Won Q4 = CALCULATE ( [Won ACV], Opportunities[close_quarter] = "2026-Q4" )
+Quota Remaining Q4 = [Quota Q4] - [Won Q4]
+Open Pipeline Q4 = CALCULATE ( [Open Pipeline], Opportunities[close_quarter] = "2026-Q4" )
+Clean Pipeline Q4 = CALCULATE ( [Clean Pipeline], Opportunities[close_quarter] = "2026-Q4" )
+Coverage Q4 = DIVIDE ( [Open Pipeline Q4], [Quota Remaining Q4] )
+Clean Coverage Q4 = DIVIDE ( [Clean Pipeline Q4], [Quota Remaining Q4] )
+
+// ---------- Win rate and deal size ----------
+Closed Deals = CALCULATE ( COUNTROWS ( Opportunities ), Opportunities[is_closed] = TRUE () )
+Won Deals = CALCULATE ( COUNTROWS ( Opportunities ), Opportunities[is_won] = TRUE () )
+Win Rate = DIVIDE ( [Won Deals], [Closed Deals] )
+Avg Won ACV = CALCULATE ( AVERAGE ( Opportunities[amount] ), Opportunities[is_won] = TRUE () )
+Median Cycle Days (Won) = CALCULATE ( MEDIAN ( Opportunities[cycle_days] ), Opportunities[is_won] = TRUE () )
+
+// ---------- Lead funnel ----------
+Lead Count = COUNTROWS ( Leads )
+MQLs = CALCULATE ( COUNTROWS ( Leads ), Leads[is_mql] = TRUE () )
+SQLs = CALCULATE ( COUNTROWS ( Leads ), Leads[is_sql] = TRUE () )
+Opportunities Created = CALCULATE ( COUNTROWS ( Leads ), Leads[has_opportunity] = TRUE () )
+Won From Leads = CALCULATE ( COUNTROWS ( Leads ), Leads[is_won] = TRUE () )
+Lead to MQL = DIVIDE ( [MQLs], [Lead Count] )
+MQL to SQL = DIVIDE ( [SQLs], [MQLs] )
+SQL to Opportunity = DIVIDE ( [Opportunities Created], [SQLs] )
+Lead to Won = DIVIDE ( [Won From Leads], [Lead Count] )
+
+// ---------- Forecast ----------
+Weighted Pipeline (Default %) =
+    SUMX (
+        FILTER ( Opportunities, Opportunities[is_open] = TRUE () ),
+        Opportunities[amount] * RELATED ( Stages[default_probability] )
+    )
+
+// ---------- Reps (last four full quarters, 2025-Q4 to 2026-Q3, same window as sql/08) ----------
+Quota L4Q = CALCULATE ( [Total Quota], Quotas[quarter] IN { "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3" } )
+Won ACV L4Q = CALCULATE ( [Won ACV], Opportunities[close_quarter] IN { "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3" } )
+Attainment L4Q = DIVIDE ( [Won ACV L4Q], [Quota L4Q] )
+
+// Stage is filtered through StageHistory's own stage column, not the deal's current stage.
+Median Days in Stage =
+    CALCULATE (
+        MEDIAN ( StageHistory[days_in_stage] ),
+        USERELATIONSHIP ( StageHistory[stage], Stages[stage] ),
+        CROSSFILTER ( Opportunities[stage], Stages[stage], NONE )
+    )
