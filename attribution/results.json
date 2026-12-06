@@ -1,0 +1,48 @@
+{
+  "total_revenue": 20687600.0,
+  "deals": 640,
+  "touches": 1806,
+  "avg_touches": 2.82,
+  "shares": {
+    "First touch": {
+      "Paid search": 31.5,
+      "Content / SEO": 24.2,
+      "Outbound": 21.3,
+      "Events": 11.8,
+      "Partner": 9.1,
+      "Webinar": 2.1
+    },
+    "Last touch": {
+      "Paid search": 9.8,
+      "Content / SEO": 11.2,
+      "Outbound": 32.0,
+      "Events": 21.4,
+      "Partner": 10.0,
+      "Webinar": 15.6
+    },
+    "Linear": {
+      "Paid search": 18.3,
+      "Content / SEO": 22.8,
+      "Outbound": 23.8,
+      "Events": 12.1,
+      "Partner": 9.1,
+      "Webinar": 13.9
+    },
+    "Position (40/20/40)": {
+      "Paid search": 19.7,
+      "Content / SEO": 19.4,
+      "Outbound": 25.7,
+      "Events": 15.1,
+      "Partner": 9.4,
+      "Webinar": 10.7
+    },
+    "Time decay (7-day half-life)": {
+      "Paid search": 11.2,
+      "Content / SEO": 15.8,
+      "Outbound": 28.9,
+      "Events": 17.9,
+      "Partner": 10.3,
+      "Webinar": 15.9
+    }
+  }
+}
