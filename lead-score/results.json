@@ -1,0 +1,48 @@
+{
+  "points_score": {
+    "Bottom 25%": {
+      "leads": 837,
+      "win_rate": 0.0,
+      "revenue_per_lead": 0.0
+    },
+    "2nd 25%": {
+      "leads": 837,
+      "win_rate": 0.0466,
+      "revenue_per_lead": 484.3489
+    },
+    "3rd 25%": {
+      "leads": 836,
+      "win_rate": 0.0658,
+      "revenue_per_lead": 924.2823
+    },
+    "Top 25%": {
+      "leads": 837,
+      "win_rate": 0.0573,
+      "revenue_per_lead": 3344.8029
+    }
+  },
+  "history_score": {
+    "Bottom 25%": {
+      "leads": 837,
+      "win_rate": 0.0,
+      "revenue_per_lead": 0.0
+    },
+    "2nd 25%": {
+      "leads": 837,
+      "win_rate": 0.0,
+      "revenue_per_lead": 0.0
+    },
+    "3rd 25%": {
+      "leads": 836,
+      "win_rate": 0.0407,
+      "revenue_per_lead": 2617.5837
+    },
+    "Top 25%": {
+      "leads": 837,
+      "win_rate": 0.129,
+      "revenue_per_lead": 2137.8734
+    }
+  },
+  "test_leads": 3347,
+  "test_win_rate": 0.0424
+}
